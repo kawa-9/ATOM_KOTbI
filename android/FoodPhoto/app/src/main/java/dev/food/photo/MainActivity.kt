@@ -68,6 +68,11 @@ class MainActivity : ComponentActivity() {
 private fun App(theme: String, setTheme: (String) -> Unit) {
     val ctx = LocalContext.current
     val diary = remember { Diary(ctx) }
+    val account = CurrentAccount.current
+    val recognizer = remember(ctx, account.sessionToken) {
+        account.sessionToken?.let { ServerFoodRecognizer(ctx, it) }
+    }
+    val pets = remember { PetStore(ctx) }
     var meals by remember { mutableStateOf(diary.read()) }
     var page by rememberSaveable { mutableStateOf("home") }
     var origin by rememberSaveable { mutableStateOf("home") }
@@ -84,7 +89,7 @@ private fun App(theme: String, setTheme: (String) -> Unit) {
     val back: () -> Unit = {
         page = when (page) {
             "edit", "editBody", "goals" -> "editor"
-            "editor", "settings", "body", "server" -> "profile"
+            "editor", "settings", "body", "server", "pet" -> "profile"
             "meal" -> origin
             else -> "home"
         }
@@ -111,6 +116,7 @@ private fun App(theme: String, setTheme: (String) -> Unit) {
                     "home" -> Home(meals, today, go, { openMeal(it) }, { sheet = true })
                     "stats" -> Stats(meals, today, back)
                     "profile" -> Profile(meals.produceOnly(), go, back)
+                    "pet" -> PetsPage(back, pets)
                     "editor" -> Page("Редактирование", back) {
                         Link("Личные данные", "Имя и фото") { go("edit") }
                         Link("Состав тела", "Пол, рост, вес и обхваты") { go("editBody") }
@@ -124,14 +130,25 @@ private fun App(theme: String, setTheme: (String) -> Unit) {
                     "goals" -> Goals(back)
                     "history" -> History(meals, back) { openMeal(it) }
                     "meal" -> MealEditor(meals.find { it.id == selected }, photo, back,
-                        onSave = { diary.put(it); meals = diary.read(); back(); notifyUser("Запись сохранена") },
+                        onSave = { entry, recognized ->
+                            val existed = meals.any { it.id == entry.id }
+                            val fromModel = if (!existed) pets.collectRecognized(recognized.map { it.name }) else null
+                            val fromDiary = if (fromModel == null && !existed) pets.collectDiaryFruit(entry) else null
+                            diary.put(entry)
+                            meals = diary.read()
+                            back()
+                            notifyUser(if (fromModel != null) "Питомец получил фрукты: " + fromModel
+                                else if (fromDiary != null) "Запись сохранена · питомец получил " + fromDiary
+                                else "Запись сохранена")
+                        },
                         onDelete = {
                             diary.remove(it.id)
                             it.image?.let { file -> File(ctx.filesDir, file).delete() }
                             meals = diary.read()
                             back()
                             notifyUser("Запись удалена")
-                        })
+                        },
+                        recognizer = recognizer)
                 }
             }
             if (page in listOf("home", "stats")) {

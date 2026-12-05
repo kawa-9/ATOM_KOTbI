@@ -3,7 +3,7 @@ import sys
 import io
 import json
 import time
-import hashlib
+import logging
 import secrets
 import threading
 from pathlib import Path
@@ -19,7 +19,7 @@ root = Path(__file__).resolve().parent
 os.environ["YOLO_OFFLINE"] = "true"
 os.environ["YOLO_CONFIG_DIR"] = str(root / ".yolo")
 router = APIRouter(prefix="/scans")
-lock = threading.Lock()
+logger = logging.getLogger(__name__)
 pending = {}
 cache_lock = threading.Lock()
 
@@ -41,9 +41,21 @@ def owner(authorization: str = Header(default="")):
 
 @lru_cache(maxsize=1)
 def load_model():
-    from detector import FruitPipeline
-    weights = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root / "models").glob("*.pt")}
-    return FruitPipeline(), json.dumps({"weights":weights,"device":"cpu","pipeline":"FruitCamera"})
+    desktop = root.parent / "desktop" / "FruitHackathon"
+    sys.path.insert(0, str(desktop / "src"))
+    from fruit_app.detector.real import DEFAULT_THRESHOLD, RealModelDetector
+
+    manifest = desktop / "models" / "SHA256SUMS.txt"
+    weights = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        checksum, name = line.split(maxsplit=1)
+        weights[name] = checksum
+    detector = RealModelDetector()
+    provenance = json.dumps({
+        "weights": weights, "device": "cpu", "pipeline": detector.identifier,
+        "confidence": DEFAULT_THRESHOLD,
+    })
+    return detector, DEFAULT_THRESHOLD, provenance
 
 def analyze(raw, uid, source):
     try:
@@ -54,14 +66,25 @@ def analyze(raw, uid, source):
     except (OSError, ValueError, Image.DecompressionBombError, UnidentifiedImageError):
         raise HTTPException(422,"invalid_image")
     image.thumbnail((1600,1600))
-    with lock:
-        pipeline, model = load_model()
-        pipeline.night_reference = None
-        start = time.perf_counter()
-        found = pipeline.predict(image)
-        elapsed = round((time.perf_counter()-start)*1000,2)
-    counts = dict(Counter(d.name for d in found))
-    details = [dict(name=d.name, confidence=float(d.confidence), bbox=list(map(int,d.box))) for d in found]
+    try:
+        detector, confidence, model = load_model()
+        result = detector.predict(io.BytesIO(raw), confidence)
+    except (ImportError, OSError, RuntimeError) as error:
+        logger.exception("Fruit model unavailable")
+        raise HTTPException(503, "fruit_model_unavailable") from error
+
+    scale_x = image.width / result.image_width
+    scale_y = image.height / result.image_height
+    labels = {"apple": "Яблоко", "banana": "Банан", "pear": "Груша", "orange": "Апельсин"}
+    found = sorted(result.detections, key=lambda detection: detection.confidence, reverse=True)
+    counts = dict(Counter(labels[d.class_name] for d in found))
+    details = [
+        dict(name=labels[d.class_name], confidence=d.confidence,
+             bbox=[round(value * scale) for value, scale in zip(
+                 d.bbox_xyxy, (scale_x, scale_y, scale_x, scale_y))])
+        for d in found
+    ]
+    elapsed = round(result.inference_time_ms, 2)
     buf = io.BytesIO()
     image.save(buf, format="JPEG",quality=92)
     key = secrets.token_hex(16)

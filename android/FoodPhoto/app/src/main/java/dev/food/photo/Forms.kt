@@ -50,6 +50,7 @@ fun Profile(meals: List<Meal>, go: (String)->Unit, back: () -> Unit) {
             TextButton({go("editor")}) { Text("Редактировать профиль") }
         }
         Link("Состав тела",summary.ifBlank { "Рост, вес и обхваты" }) {go("body")}
+        Link("Питомец", "Уход, кормление и события") {go("pet")}
         Panel {
             Heading("Дневные цели")
             nutrients.forEachIndexed { i, label ->
@@ -131,8 +132,8 @@ fun Goals(back: ()->Unit) {
 }
 
 @Composable
-fun MealEditor(meal: Meal?, photo: String?, back: ()->Unit, onSave: (Meal)->Unit, onDelete: (Meal)->Unit,
-               recognizer: FoodRecognizer = OfflinePlaceholder) {
+fun MealEditor(meal: Meal?, photo: String?, back: ()->Unit, onSave: (Meal, List<Food>)->Unit, onDelete: (Meal)->Unit,
+               recognizer: FoodRecognizer? = null) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var title by rememberSaveable { mutableStateOf(meal?.name.orEmpty()) }
@@ -145,6 +146,7 @@ fun MealEditor(meal: Meal?, photo: String?, back: ()->Unit, onSave: (Meal)->Unit
     val chosen = produceName(category,title)
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
+    var recognizedFoods by remember(photo) { mutableStateOf(emptyList<Food>()) }
     var dialog by rememberSaveable { mutableStateOf("") }
     val close = {
         if (!busy) {
@@ -159,26 +161,37 @@ fun MealEditor(meal: Meal?, photo: String?, back: ()->Unit, onSave: (Meal)->Unit
             AsyncImage(image, "Фото овоща или фрукта", Modifier.fillMaxWidth().height(218.dp)
                 .clip(RoundedCornerShape(24.dp)).background(pale),contentScale=ContentScale.Fit,
                 onError={error="Не удалось открыть изображение."})
-            if (recognizer === OfflinePlaceholder) {
-                Text("Распознавание пока не подключено. Выберите продукт из списка.",color=muted,fontSize=14.sp)
-            } else if (photo != null) {
+            if (photo != null && recognizer == null) {
+                Text("Войдите в аккаунт для распознавания по фото. Продукт можно выбрать вручную.",color=muted,fontSize=14.sp)
+            } else if (photo != null && recognizer != null) {
                 OutlinedButton({
                     busy = true
                     scope.launch {
                         try {
+                            error = ""
+                            recognizedFoods = emptyList()
                             val foods = recognizer.recognize(photo)
-                            if (foods.isNullOrEmpty()) error = "Овощ или фрукт не определён."
+                            recognizedFoods = foods
+                            if (foods.isEmpty()) error = "На фото не найдены фрукты."
                             else {
                                 val match = foods.first().name
                                 category = kinds.firstOrNull { produceName(it, match) != null }.orEmpty()
                                 title = match
                                 error = ""
                             }
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (e: RecognitionError) {
+                            error = e.message.orEmpty()
                         } catch (e: Exception) {
-                            error = "Не удалось распознать фото."
+                            error = "Не удалось распознать фото. Проверьте Wi-Fi и сервер на Mac."
                         } finally { busy = false }
                     }
-                }, wide, enabled = !busy) { Text("Определить продукт") }
+                }, wide, enabled = !busy) { Text(if (busy) "Обработка…" else "Определить продукт") }
+                if (recognizedFoods.isNotEmpty()) {
+                    val counts = recognizedFoods.groupingBy { it.name }.eachCount()
+                    Text(counts.entries.joinToString(", ") { "${it.key}: ${it.value}" }, color = muted)
+                }
             }
         }
         if (meal?.kind == archive) {
@@ -236,7 +249,7 @@ fun MealEditor(meal: Meal?, photo: String?, back: ()->Unit, onSave: (Meal)->Unit
             scope.launch {
                 val file=photo?.let { saveImage(ctx,Uri.parse(it),"meal") }
                 if (photo!=null && file==null) error="Не удалось сохранить фото."
-                else onSave(entry.copy(image=file?.name ?: entry.image))
+                else onSave(entry.copy(image=file?.name ?: entry.image), recognizedFoods)
                 busy=false
             }
         },wide,enabled=!busy && chosen!=null && validWeight && values.all(::validAmount)) {

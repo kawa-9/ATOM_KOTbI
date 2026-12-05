@@ -19,7 +19,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.UUID
 
-data class Account(val login: String, val logout: () -> Unit)
+class Account(val login: String, val sessionToken: String?, val logout: () -> Unit)
 val CurrentAccount = staticCompositionLocalOf<Account> { error("Missing account") }
 
 private class AccountContext(base: Context, val id: String) : ContextWrapper(base) {
@@ -32,12 +32,17 @@ fun AccountGate(content: @Composable () -> Unit) {
     val base = LocalContext.current
     var id by rememberSaveable { mutableStateOf<String?>(null) }
     var login by rememberSaveable { mutableStateOf("") }
+    var sessionToken by rememberSaveable { mutableStateOf<String?>(null) }
     val uid = id
     if (uid != null) {
         key(uid) {
             val scoped = remember { AccountContext(base, uid) }
             CompositionLocalProvider(LocalContext provides scoped,
-                CurrentAccount provides Account(login) { id = null; login = "" }) {
+                CurrentAccount provides Account(login, sessionToken) {
+                    sessionToken = null
+                    id = null
+                    login = ""
+                }) {
                 content()
             }
         }
@@ -69,6 +74,7 @@ fun AccountGate(content: @Composable () -> Unit) {
                 try {
                     val user = authenticate(login,password,create)
                     val userId = UUID.fromString(user.getString("id")).toString()
+                    sessionToken = user.getString("token")
                     login=user.getString("login")
                     val prefs=AccountContext(base,userId).getSharedPreferences("profile",0)
                     if (!prefs.contains("name")) prefs.edit().putString("name",login).apply()
@@ -88,7 +94,7 @@ fun AccountGate(content: @Composable () -> Unit) {
         TextButton({create=!create; message=""},wide,enabled=!busy) {
             Text(if(create) "Уже есть аккаунт? Войти" else "Зарегистрироваться")
         }
-        if(legacy) OutlinedButton({login=""; id=""},wide,enabled=!busy) {Text("Открыть прежний локальный профиль")}
+        if(legacy) OutlinedButton({login=""; sessionToken=null; id=""},wide,enabled=!busy) {Text("Открыть прежний локальный профиль")}
     }
 }
 

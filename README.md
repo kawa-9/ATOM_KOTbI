@@ -2,6 +2,14 @@
 
 Комплект проекта: Android-приложение, сервер для аккаунтов и истории распознаваний, помощник Qwen через Ollama, а также настольный FruitCamera для Windows. Репозиторий оставлен приватным.
 
+## FruitHackathon для Windows
+
+Версия для хакатона содержит автоматическое распознавание четырёх видов фруктов, SQLite-историю, экспорт CSV/JSON и питомцев.
+
+- [Установка и карта проекта](desktop/FruitHackathon/README.md)
+- [Соответствие условиям хакатона](desktop/FruitHackathon/docs/HACKATHON.md)
+- [Метрики и результаты экспериментов](desktop/FruitHackathon/reports/HACKATHON_METRICS.md)
+
 ## Содержимое
 
 - `android/FoodPhoto/` — исходный Android-проект на Kotlin и Jetpack Compose.

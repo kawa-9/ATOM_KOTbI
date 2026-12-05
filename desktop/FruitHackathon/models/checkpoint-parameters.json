@@ -1,0 +1,62 @@
+{
+  "fruit-photo-coco.pt": {
+    "epochs": 500,
+    "batch": 16,
+    "imgsz": 640,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "seed": 0,
+    "freeze": null,
+    "patience": 50,
+    "pretrained": false
+  },
+  "fruit4-finetuned.pt": {
+    "epochs": 4,
+    "batch": 6,
+    "imgsz": 448,
+    "optimizer": "AdamW",
+    "lr0": 0.0004,
+    "lrf": 0.15,
+    "seed": 81,
+    "freeze": 22,
+    "patience": 100,
+    "pretrained": true
+  },
+  "fruit4-robust.pt": {
+    "epochs": 1,
+    "batch": 12,
+    "imgsz": 384,
+    "optimizer": "AdamW",
+    "lr0": 0.0004,
+    "lrf": 0.15,
+    "seed": 81,
+    "freeze": 22,
+    "patience": 100,
+    "pretrained": true
+  },
+  "pear-finetuned.pt": {
+    "epochs": 1,
+    "batch": 8,
+    "imgsz": 320,
+    "optimizer": "AdamW",
+    "lr0": 0.00026,
+    "lrf": 0.2,
+    "seed": 631,
+    "freeze": 22,
+    "patience": 100,
+    "pretrained": true
+  },
+  "yolov8m-oiv7.pt": {
+    "epochs": 50,
+    "batch": 120,
+    "imgsz": 640,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "seed": 0,
+    "freeze": null,
+    "patience": 50,
+    "pretrained": true
+  }
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.spec
+training_data/
+runs/
+results-local/
+*.sqlite3
+
+/models/fruit4-robust.pt
+/models/fruit-photo-coco.pt
+/models/fruit-photo-clip.pt

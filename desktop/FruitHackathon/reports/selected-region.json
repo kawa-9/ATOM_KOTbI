@@ -1,0 +1,44 @@
+{
+  "overall": {
+    "total": 132,
+    "correct": 88,
+    "wrong_fruit": 7,
+    "rejected": 37,
+    "auto_correct": 63
+  },
+  "Яблоко": {
+    "total": 30,
+    "correct": 16,
+    "wrong_fruit": 3,
+    "rejected": 11,
+    "auto_correct": 10
+  },
+  "Груша": {
+    "total": 18,
+    "correct": 10,
+    "wrong_fruit": 0,
+    "rejected": 8,
+    "auto_correct": 5
+  },
+  "Фон": {
+    "total": 24,
+    "correct": 20,
+    "wrong_fruit": 4,
+    "rejected": 0,
+    "auto_correct": 15
+  },
+  "Банан": {
+    "total": 42,
+    "correct": 34,
+    "wrong_fruit": 0,
+    "rejected": 8,
+    "auto_correct": 31
+  },
+  "Апельсин": {
+    "total": 18,
+    "correct": 8,
+    "wrong_fruit": 0,
+    "rejected": 10,
+    "auto_correct": 2
+  }
+}

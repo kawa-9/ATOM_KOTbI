@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="160" viewBox="0 0 880 160">
+  <rect x="2" y="2" width="876" height="156" rx="24" fill="#161616" stroke="#bdbdbd" stroke-width="3"/>
+  <g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M77 40v51m-19-18 19 19 19-19M50 106v15h54v-15"/>
+  </g>
+  <text x="143" y="77" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#fff">Скачать для Windows</text>
+  <text x="145" y="117" font-family="Arial, sans-serif" font-size="23" fill="#ccc">Один файл · без установки Python</text>
+</svg>

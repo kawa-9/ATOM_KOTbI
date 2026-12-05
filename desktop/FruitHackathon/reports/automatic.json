@@ -1,0 +1,614 @@
+{
+  "test_original": {
+    "current": {
+      "images": 15,
+      "macro_f1": 0.41627906976744183,
+      "tp": 22,
+      "fp": 18,
+      "fn": 33,
+      "classes": {
+        "Apple": {
+          "tp": 2,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "Banana": {
+          "tp": 9,
+          "fp": 5,
+          "fn": 4,
+          "precision": 0.6428571428571429,
+          "recall": 0.6923076923076923,
+          "f1": 0.6666666666666666
+        },
+        "Pear": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 9,
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1": 0.13333333333333333
+        },
+        "Orange": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 17,
+          "precision": 0.625,
+          "recall": 0.37037037037037035,
+          "f1": 0.46511627906976744
+        }
+      },
+      "map50_at_exported_scores": 0.4178997724089635,
+      "map50_95_at_exported_scores": 0.32795418147713623,
+      "count_mae": {
+        "Apple": 0.4,
+        "Banana": 0.6,
+        "Pear": 0.8666666666666667,
+        "Orange": 1.4
+      },
+      "mean_count_mae": 0.8166666666666667
+    },
+    "combined": {
+      "images": 15,
+      "macro_f1": 0.44798850574712645,
+      "tp": 25,
+      "fp": 18,
+      "fn": 30,
+      "classes": {
+        "Apple": {
+          "tp": 2,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "Banana": {
+          "tp": 11,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.6875,
+          "recall": 0.8461538461538461,
+          "f1": 0.7586206896551724
+        },
+        "Pear": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 9,
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1": 0.13333333333333333
+        },
+        "Orange": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 16,
+          "precision": 0.6470588235294118,
+          "recall": 0.4074074074074074,
+          "f1": 0.5
+        }
+      },
+      "map50_at_exported_scores": 0.45512513130252097,
+      "map50_95_at_exported_scores": 0.36036551335113753,
+      "count_mae": {
+        "Apple": 0.4,
+        "Banana": 0.4666666666666667,
+        "Pear": 0.8666666666666667,
+        "Orange": 1.3333333333333333
+      },
+      "mean_count_mae": 0.7666666666666667
+    },
+    "dino": {
+      "images": 15,
+      "macro_f1": 0.4880006233442418,
+      "tp": 17,
+      "fp": 1,
+      "fn": 38,
+      "classes": {
+        "Apple": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888
+        },
+        "Banana": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1": 0.8695652173913043
+        },
+        "Pear": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Orange": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 24,
+          "precision": 0.75,
+          "recall": 0.1111111111111111,
+          "f1": 0.1935483870967742
+        }
+      },
+      "map50_at_exported_scores": 0.555003125,
+      "map50_95_at_exported_scores": 0.5436523646825397,
+      "count_mae": {
+        "Apple": 0.06666666666666667,
+        "Banana": 0.2,
+        "Pear": 0.6666666666666666,
+        "Orange": 1.6666666666666667
+      },
+      "mean_count_mae": 0.65
+    },
+    "median_extra_seconds": 7.917987900000298
+  },
+  "test_test_hard": {
+    "current": {
+      "images": 15,
+      "macro_f1": 0.3224385099385099,
+      "tp": 16,
+      "fp": 15,
+      "fn": 39,
+      "classes": {
+        "Apple": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25
+        },
+        "Banana": {
+          "tp": 7,
+          "fp": 7,
+          "fn": 6,
+          "precision": 0.5,
+          "recall": 0.5384615384615384,
+          "f1": 0.5185185185185185
+        },
+        "Pear": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 9,
+          "precision": 0.25,
+          "recall": 0.1,
+          "f1": 0.14285714285714285
+        },
+        "Orange": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 20,
+          "precision": 0.7,
+          "recall": 0.25925925925925924,
+          "f1": 0.3783783783783784
+        }
+      },
+      "map50_at_exported_scores": 0.3443756066849816,
+      "map50_95_at_exported_scores": 0.2537227462953713,
+      "count_mae": {
+        "Apple": 0.4,
+        "Banana": 0.6,
+        "Pear": 0.8,
+        "Orange": 1.5333333333333334
+      },
+      "mean_count_mae": 0.8333333333333334
+    },
+    "combined": {
+      "images": 15,
+      "macro_f1": 0.3463345864661654,
+      "tp": 18,
+      "fp": 15,
+      "fn": 37,
+      "classes": {
+        "Apple": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25
+        },
+        "Banana": {
+          "tp": 8,
+          "fp": 7,
+          "fn": 5,
+          "precision": 0.5333333333333333,
+          "recall": 0.6153846153846154,
+          "f1": 0.5714285714285714
+        },
+        "Pear": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 9,
+          "precision": 0.25,
+          "recall": 0.1,
+          "f1": 0.14285714285714285
+        },
+        "Orange": {
+          "tp": 8,
+          "fp": 3,
+          "fn": 19,
+          "precision": 0.7272727272727273,
+          "recall": 0.2962962962962963,
+          "f1": 0.42105263157894735
+        }
+      },
+      "map50_at_exported_scores": 0.36714617669172933,
+      "map50_95_at_exported_scores": 0.2746821763914893,
+      "count_mae": {
+        "Apple": 0.4,
+        "Banana": 0.5333333333333333,
+        "Pear": 0.8,
+        "Orange": 1.4666666666666666
+      },
+      "mean_count_mae": 0.8
+    },
+    "dino": {
+      "images": 15,
+      "macro_f1": 0.40990259740259744,
+      "tp": 13,
+      "fp": 0,
+      "fn": 42,
+      "classes": {
+        "Apple": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "Banana": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6923076923076923,
+          "f1": 0.8181818181818182
+        },
+        "Pear": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Orange": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 26,
+          "precision": 1.0,
+          "recall": 0.037037037037037035,
+          "f1": 0.07142857142857142
+        }
+      },
+      "map50_at_exported_scores": 0.541158173076923,
+      "map50_95_at_exported_scores": 0.5343403199023198,
+      "count_mae": {
+        "Apple": 0.13333333333333333,
+        "Banana": 0.26666666666666666,
+        "Pear": 0.6666666666666666,
+        "Orange": 1.7333333333333334
+      },
+      "mean_count_mae": 0.7
+    },
+    "median_extra_seconds": 7.6226539999988745
+  },
+  "test_combined": {
+    "current": {
+      "images": 15,
+      "macro_f1": 0.17320261437908496,
+      "tp": 5,
+      "fp": 9,
+      "fn": 50,
+      "classes": {
+        "Apple": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222
+        },
+        "Banana": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.3076923076923077,
+          "f1": 0.47058823529411764
+        },
+        "Pear": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Orange": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 27,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "map50_at_exported_scores": 0.23752083333333335,
+      "map50_95_at_exported_scores": 0.1507289659090909,
+      "count_mae": {
+        "Apple": 0.2,
+        "Banana": 0.6,
+        "Pear": 0.9333333333333333,
+        "Orange": 1.9333333333333333
+      },
+      "mean_count_mae": 0.9166666666666666
+    },
+    "combined": {
+      "images": 15,
+      "macro_f1": 0.17320261437908496,
+      "tp": 5,
+      "fp": 9,
+      "fn": 50,
+      "classes": {
+        "Apple": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222
+        },
+        "Banana": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.3076923076923077,
+          "f1": 0.47058823529411764
+        },
+        "Pear": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Orange": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 27,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "map50_at_exported_scores": 0.23752083333333335,
+      "map50_95_at_exported_scores": 0.1507289659090909,
+      "count_mae": {
+        "Apple": 0.2,
+        "Banana": 0.6,
+        "Pear": 0.9333333333333333,
+        "Orange": 1.9333333333333333
+      },
+      "mean_count_mae": 0.9166666666666666
+    },
+    "dino": {
+      "images": 15,
+      "macro_f1": 0.09375,
+      "tp": 3,
+      "fp": 0,
+      "fn": 52,
+      "classes": {
+        "Apple": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Banana": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.23076923076923078,
+          "f1": 0.375
+        },
+        "Pear": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Orange": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 27,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "map50_at_exported_scores": 0.153845,
+      "map50_95_at_exported_scores": 0.153845,
+      "count_mae": {
+        "Apple": 0.3333333333333333,
+        "Banana": 0.6666666666666666,
+        "Pear": 0.6666666666666666,
+        "Orange": 1.8
+      },
+      "mean_count_mae": 0.8666666666666667
+    },
+    "median_extra_seconds": 9.666013500005647
+  },
+  "test_distance": {
+    "current": {
+      "images": 15,
+      "macro_f1": 0.4273292465544976,
+      "tp": 16,
+      "fp": 7,
+      "fn": 39,
+      "classes": {
+        "Apple": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666
+        },
+        "Banana": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.3076923076923077,
+          "f1": 0.47058823529411764
+        },
+        "Pear": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.18181818181818182
+        },
+        "Orange": {
+          "tp": 8,
+          "fp": 6,
+          "fn": 19,
+          "precision": 0.5714285714285714,
+          "recall": 0.2962962962962963,
+          "f1": 0.3902439024390244
+        }
+      },
+      "map50_at_exported_scores": 0.5557360588972431,
+      "map50_95_at_exported_scores": 0.3937199630858177,
+      "count_mae": {
+        "Apple": 0.2,
+        "Banana": 0.6,
+        "Pear": 0.6,
+        "Orange": 1.6666666666666667
+      },
+      "mean_count_mae": 0.7666666666666667
+    },
+    "combined": {
+      "images": 15,
+      "macro_f1": 0.5142276422764228,
+      "tp": 21,
+      "fp": 7,
+      "fn": 34,
+      "classes": {
+        "Apple": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666
+        },
+        "Banana": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6923076923076923,
+          "f1": 0.8181818181818182
+        },
+        "Pear": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.18181818181818182
+        },
+        "Orange": {
+          "tp": 8,
+          "fp": 6,
+          "fn": 19,
+          "precision": 0.5714285714285714,
+          "recall": 0.2962962962962963,
+          "f1": 0.3902439024390244
+        }
+      },
+      "map50_at_exported_scores": 0.6038089755639098,
+      "map50_95_at_exported_scores": 0.4484307318448365,
+      "count_mae": {
+        "Apple": 0.2,
+        "Banana": 0.26666666666666666,
+        "Pear": 0.6,
+        "Orange": 1.6666666666666667
+      },
+      "mean_count_mae": 0.6833333333333333
+    },
+    "dino": {
+      "images": 15,
+      "macro_f1": 0.42274844720496896,
+      "tp": 14,
+      "fp": 0,
+      "fn": 41,
+      "classes": {
+        "Apple": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "Banana": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1": 0.8695652173913043
+        },
+        "Pear": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Orange": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 26,
+          "precision": 1.0,
+          "recall": 0.037037037037037035,
+          "f1": 0.07142857142857142
+        }
+      },
+      "map50_at_exported_scores": 0.550776923076923,
+      "map50_95_at_exported_scores": 0.5377819751602564,
+      "count_mae": {
+        "Apple": 0.13333333333333333,
+        "Banana": 0.2,
+        "Pear": 0.6666666666666666,
+        "Orange": 1.7333333333333334
+      },
+      "mean_count_mae": 0.6833333333333333
+    },
+    "median_extra_seconds": 9.291913399996702
+  }
+}

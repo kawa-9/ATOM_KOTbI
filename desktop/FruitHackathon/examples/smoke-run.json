@@ -1,0 +1,124 @@
+{
+  "settings": {
+    "model": "fruit-yolo-clip-v2",
+    "device": "cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "x86_64",
+    "max_photo_side": 1280,
+    "iou_for_precision_recall_f1": 0.5,
+    "confidence": 0.25,
+    "internal_thresholds": {
+      "base": 0.25,
+      "tuned": 0.8,
+      "pear": 0.35,
+      "supplemental": 0.85,
+      "photo": {
+        "Банан": 0.25,
+        "Яблоко": 0.8
+      },
+      "banana_crop": 0.2,
+      "apple_clip": 0.5,
+      "apple_clip_margin": 0.25
+    },
+    "weights_sha256": {
+      "yolov8m-oiv7.pt": "21ffa3718c577ac23e708e4c0544c49a20682efa03914d5f816166b54e8fd3fe",
+      "fruit4-finetuned.pt": "f3bca7aef0c18e0620cf2a81a7677ea6b2bcc3b2ecacaa348eaf3605f39e4a9d",
+      "pear-finetuned.pt": "53f9688528f8341e6f40f1131e95fb9211ae9e98b0e8c5db717fcd42caf63703",
+      "fruit4-robust.pt": "9adb0cac198d36bd8b60d74fd2ffdc989b250860a57aa3ea4567eff7990e1eae",
+      "fruit-photo-coco.pt": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+      "fruit-photo-clip.pt": "8f18131df66d75a5cee7b985ecbc32e34d2814a6abd4dfbe4c976c76acc2c1fd"
+    }
+  },
+  "images": 2,
+  "median_ms": 542.5934279999183,
+  "predictions": [
+    {
+      "file": "background.jpg",
+      "width": 960,
+      "height": 640,
+      "detections": [
+        {
+          "class_id": 4,
+          "class_name": "orange",
+          "confidence": 0.921038031578064,
+          "bbox_xyxy": [
+            226.0,
+            111.0,
+            719.0,
+            551.0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "background.png",
+      "width": 960,
+      "height": 640,
+      "detections": [
+        {
+          "class_id": 4,
+          "class_name": "orange",
+          "confidence": 0.9182620048522949,
+          "bbox_xyxy": [
+            238.0,
+            111.0,
+            723.0,
+            553.0
+          ]
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "images": 2,
+    "macro_f1": 0.0,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "classes": {
+      "Apple": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Banana": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Pear": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Orange": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "count_mae": {
+      "Apple": 0.0,
+      "Banana": 0.0,
+      "Pear": 0.0,
+      "Orange": 1.0
+    },
+    "mean_count_mae": 0.25,
+    "map50": 0.0,
+    "map50_95": 0.0,
+    "total_count_mae": 1.0,
+    "negatives": 2
+  }
+}

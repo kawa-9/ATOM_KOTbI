@@ -71,7 +71,6 @@ python evaluate.py --images data/organizers/images --confidence 0.25 --out resul
 | Требования, критерии и статус | [Условия хакатона](docs/HACKATHON.md) |
 | Поклассовые результаты экспериментов и поля обязательной проверки | [Таблица метрик](reports/HACKATHON_METRICS.md) |
 | Пример ошибки и технический прогон | [Демонстрационные файлы](examples/README.md) |
-| Слайды и заметки для выступления на 5 минут | [Скачать презентацию в HTML](https://github.com/kawa-9/ATOM_KOTbI/raw/refs/heads/main/desktop/FruitHackathon/docs/FruitHackathon-presentation.html). Откройте скачанный файл в браузере |
 
 ## Статус данных
 

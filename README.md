@@ -1,6 +1,6 @@
 # FoodPhoto / FruitCamera
 
-Комплект проекта: Android-приложение, сервер для аккаунтов и истории распознаваний, помощник Qwen через Ollama, а также настольный FruitCamera для Windows. Репозиторий оставлен приватным.
+Комплект проекта: Android-приложение, сервер для аккаунтов и истории распознаваний, помощник Qwen через Ollama, а также настольный FruitCamera для Windows.
 
 ## FruitHackathon для Windows
 
@@ -9,6 +9,8 @@
 - [Установка и карта проекта](desktop/FruitHackathon/README.md)
 - [Соответствие условиям хакатона](desktop/FruitHackathon/docs/HACKATHON.md)
 - [Метрики и результаты экспериментов](desktop/FruitHackathon/reports/HACKATHON_METRICS.md)
+- [Слайды для защиты, HTML](desktop/FruitHackathon/docs/FruitHackathon-presentation.html)
+- [Снимок исходников и весов, ZIP](https://github.com/kawa-9/ATOM_KOTbI/archive/8893d4f8f733bc56fa7be855e309c69a889b1124.zip)
 
 ## Содержимое
 

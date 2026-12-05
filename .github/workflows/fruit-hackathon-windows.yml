@@ -37,8 +37,10 @@ jobs:
           architecture: x64
       - name: Install build dependencies
         run: |
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1
-          python -m pip install -r requirements.txt pyinstaller==6.20.0
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0
+          Get-Content requirements.txt | Where-Object { $_ -notmatch '^(torch|torchvision)==' } | Set-Content requirements-build.txt
+          python -m pip install -r requirements-build.txt pyinstaller==6.20.0
+          python -c "import torch; print(torch.__version__)"
       - name: Assemble and verify weights
         run: python prepare_weights.py
       - name: Build Windows executable

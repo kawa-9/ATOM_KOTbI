@@ -6,6 +6,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")
+if sys.platform == "win32" and getattr(sys, "frozen", False):
+    # Initialize the PyTorch runtime before Qt loads its Windows libraries.
+    import torch
+
 from PySide6.QtWidgets import QApplication, QMessageBox
 from fruit_app.logging_setup import setup_logging
 from fruit_app.paths import app_data_dir
@@ -14,10 +23,6 @@ from fruit_app.gui.style import STYLE_SHEET
 
 
 def main() -> int:
-    if sys.stdout is None:
-        sys.stdout = open(os.devnull, "w", encoding="utf-8")
-    if sys.stderr is None:
-        sys.stderr = open(os.devnull, "w", encoding="utf-8")
     os.environ.setdefault("YOLO_OFFLINE", "true")
     os.environ.setdefault("YOLO_CONFIG_DIR", str(app_data_dir() / "yolo"))
     self_test = sys.argv[1:2] == ["--self-test"]

@@ -1,0 +1,19 @@
+# Local data and secrets
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.key
+*.csr
+*.srl
+.tls/
+.venv/
+.yolo/
+__pycache__/
+*.py[cod]
+.idea/
+.gradle/
+local.properties
+/build/
+training_runs/
+training_data/

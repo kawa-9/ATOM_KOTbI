@@ -4,6 +4,8 @@
 
 ## FruitHackathon для Windows
 
+[![Скачать FruitHackathon.exe для Windows x64](desktop/FruitHackathon/assets/download-windows.svg)](https://github.com/kawa-9/ATOM_KOTbI/releases/download/fruit-hackathon-windows-v2/FruitHackathon.exe)
+
 Версия для хакатона содержит автоматическое распознавание четырёх видов фруктов, SQLite-историю, экспорт CSV/JSON и питомцев.
 
 - [Установка и карта проекта](desktop/FruitHackathon/README.md)

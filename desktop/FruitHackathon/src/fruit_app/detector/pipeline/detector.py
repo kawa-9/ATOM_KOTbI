@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+import logging
 import os
 import sys
 
@@ -151,6 +152,7 @@ class FruitPipeline:
         self.photo_weights = photo_weights
         self.photo = None
         self.apple_verifier = None
+        self.apple_verification_enabled = True
         self.original = FruitDetector(BASE_WEIGHTS)
         self.tuned = None
         self.night_reference = None
@@ -175,22 +177,31 @@ class FruitPipeline:
         return self.verify_photo_apples(image, detections)
 
     def verify_photo_apples(self, image, detections):
-        if not any(item.name == "Груша" for item in detections):
+        if not self.apple_verification_enabled or not any(item.name == "Груша" for item in detections):
             return detections
-        from .photo_focus import ClipPhotoFocus
+        from .photo_focus import CLIP_WEIGHTS, ClipPhotoFocus
 
-        if self.apple_verifier is None:
-            self.apple_verifier = ClipPhotoFocus()
-        verified = []
-        for item in detections:
-            left, top, right, bottom = item.box
-            if item.name == "Груша" and left < right and top < bottom:
-                scores = self.apple_verifier.region_scores(image, item.box)
-                apple, pear = scores[0], scores[2]
-                if apple >= .50 and apple >= max(scores) and apple - pear >= .25:
-                    item = Detection("Яблоко", apple, item.box)
-            verified.append(item)
-        return verified
+        if not CLIP_WEIGHTS.is_file():
+            self.apple_verification_enabled = False
+            return detections
+
+        try:
+            if self.apple_verifier is None:
+                self.apple_verifier = ClipPhotoFocus()
+            verified = []
+            for item in detections:
+                left, top, right, bottom = item.box
+                if item.name == "Груша" and left < right and top < bottom:
+                    scores = self.apple_verifier.region_scores(image, item.box)
+                    apple, pear = scores[0], scores[2]
+                    if apple >= .50 and apple >= max(scores) and apple - pear >= .25:
+                        item = Detection("Яблоко", apple, item.box)
+                verified.append(item)
+            return verified
+        except (OSError, RuntimeError):
+            self.apple_verification_enabled = False
+            logging.exception("Дополнительная проверка яблок недоступна")
+            return detections
 
     def predict_camera(self, frame, earlier=()):
         detections, too_dark = self.predict_without_pear(frame, earlier)

@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import os
+import sys
 
 import cv2
 import numpy as np
@@ -19,7 +20,7 @@ FRUITS = {
 }
 CLASSES = FRUITS
 LOOKALIKES = {"Bell pepper", "Tomato", "Lemon", "Pomegranate", "Peach", "Mango", "Cucumber", "Pumpkin", "Zucchini"}
-MODEL_DIR = Path(os.environ.get("FRUIT_MODEL_DIR") or Path(__file__).resolve().parents[4] / "models").resolve()
+MODEL_DIR = Path(os.environ.get("FRUIT_MODEL_DIR") or Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[4])) / "models").resolve()
 BASE_WEIGHTS = MODEL_DIR.joinpath("yolov8m-oiv7.pt")
 TUNED_WEIGHTS = MODEL_DIR.joinpath("fruit4-finetuned.pt")
 TUNED_CONFIDENCE = 0.80
